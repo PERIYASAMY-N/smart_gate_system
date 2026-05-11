@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block header_title %}Manage Buses{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header flex-between">
+        <h3><i class="fa-solid fa-bus"></i> Registered Buses</h3>
+        <button class="btn btn-primary" onclick="openModal()"><i class="fa-solid fa-plus"></i> Add New Bus</button>
+    </div>
+    <div class="table-responsive mt-1">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Bus Number</th>
+                    <th>Plate Number</th>
+                    <th>Driver Name</th>
+                    <th>Boarding Point</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="buses-body">
+                <tr><td colspan="5" class="text-center loading-text">Loading buses...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="bus-modal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modal-title">Add New Bus</h3>
+            <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <form id="bus-form" onsubmit="submitBus(event)">
+            <input type="hidden" id="bus-id">
+            <div class="form-group">
+                <label>Bus Number</label>
+                <input type="text" id="bus_number" required placeholder="e.g. Bus-01" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Plate Number</label>
+                <!-- Usually without spaces/hyphens for easy matching -->
+                <input type="text" id="plate_number" required placeholder="e.g. TN38AB1234" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Driver Name</label>
+                <input type="text" id="driver_name" required placeholder="e.g. John Doe" class="form-control">
+            </div>
+            <div class="form-group">
+                <label>Boarding Point</label>
+                <input type="text" id="boarding_point" required placeholder="e.g. City Center" class="form-control">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Bus</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", fetchBuses);
+</script>
+{% endblock %}

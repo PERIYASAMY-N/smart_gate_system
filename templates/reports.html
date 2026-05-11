@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block header_title %}Reports & Export{% endblock %}
+
+{% block content %}
+<div class="card report-card">
+    <div class="card-header">
+        <h3><i class="fa-solid fa-download"></i> Download Logs</h3>
+    </div>
+    <div class="report-content">
+        <p class="mb-2">Generate CSV reports of all AI-detected bus entry and exit records.</p>
+        
+        <div class="export-options">
+            <div class="export-box">
+                <div class="export-icon"><i class="fa-solid fa-calendar-day"></i></div>
+                <h4>Daily Report</h4>
+                <p>Logs from today (since midnight)</p>
+                <a href="/api/reports/export?type=daily" class="btn btn-outline-primary"><i class="fa-solid fa-file-csv"></i> Download Daily CSV</a>
+            </div>
+            
+            <div class="export-box">
+                <div class="export-icon"><i class="fa-solid fa-calendar-week"></i></div>
+                <h4>Weekly Report</h4>
+                <p>Logs from the last 7 days</p>
+                <a href="/api/reports/export?type=weekly" class="btn btn-outline-primary"><i class="fa-solid fa-file-csv"></i> Download Weekly CSV</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

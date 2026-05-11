@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block header_title %}Live Tracking Dashboard{% endblock %}
+
+{% block content %}
+<div class="stats-row">
+    <div class="stat-card">
+        <div class="stat-icon primary-bg">
+            <i class="fa-solid fa-bus-simple"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-label">Total Registered</span>
+            <h2 id="total-buses-stat">0</h2>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon success-bg">
+            <i class="fa-solid fa-building-columns"></i>
+        </div>
+        <div class="stat-details">
+            <span class="stat-label">Inside Campus</span>
+            <h2 id="inside-campus-stat">0</h2>
+        </div>
+    </div>
+</div>
+
+<div class="dashboard-grid">
+    <!-- Camera Feed -->
+    <div class="card camera-card">
+        <div class="card-header">
+            <h3><i class="fa-solid fa-video camera-icon"></i> Live Gate Camera</h3>
+            <span class="live-badge">LIVE</span>
+        </div>
+        <div class="video-container">
+            <img id="video-feed" src="/video_feed" alt="Camera Feed Loading...">
+        </div>
+    </div>
+    
+    <!-- Logs Table -->
+    <div class="card logs-card">
+        <div class="card-header">
+            <h3><i class="fa-solid fa-list-ul"></i> AI Detection Logs</h3>
+        </div>
+        <div class="table-responsive">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Bus Info</th>
+                        <th>Driver</th>
+                        <th>Entry Time</th>
+                        <th>Exit Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="logs-body">
+                    <tr><td colspan="5" class="text-center loading-text">Loading logs...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        fetchStats();
+        fetchLogs();
+        setInterval(fetchStats, 5000);
+        setInterval(fetchLogs, 5000);
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Bus Monitoring System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-bus"></i>
+            <h2>BusTrack</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="{{ 'active' if request.path == '/' else '' }}"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+            <li><a href="/buses" class="{{ 'active' if request.path == '/buses' else '' }}"><i class="fa-solid fa-address-card"></i> Manage Buses</a></li>
+            <li><a href="/reports" class="{{ 'active' if request.path == '/reports' else '' }}"><i class="fa-solid fa-file-csv"></i> Reports</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <header>
+            <div class="header-title">
+                <h1>{% block header_title %}Dashboard{% endblock %}</h1>
+            </div>
+            <div class="user-profile">
+                <span>Admin</span>
+                <img src="https://ui-avatars.com/api/?name=Admin&background=0D8ABC&color=fff" alt="Admin" class="avatar">
+            </div>
+        </header>
+        
+        <main class="content-container">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

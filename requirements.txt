@@ -1,0 +1,10 @@
+flask==3.0.0
+opencv-python>=4.8.0
+numpy>=2.0.0
+ultralytics>=8.0.0
+easyocr>=1.7.1
+torch>=2.0.0
+pillow
+pandas
+sqlalchemy
+torchvision>=0.15.0
